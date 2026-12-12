@@ -1,0 +1,49 @@
+{% extends 'booking/base.html' %}
+{% block title %}{% if editing %}Изменить бронь{% else %}Новая бронь{% endif %}{% endblock %}
+{% block breadcrumb %}{% if editing %}Изменение брони{% else %}Новая бронь{% endif %}{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <div><p class="eyebrow">ВЫБОР ВРЕМЕНИ</p>
+    <h1>{% if editing %}Изменить{% else %}Новая{% endif %} <span class="word-underline">бронь</span><span class="underlined-dot">.</span></h1>
+    <p class="muted">Выберите прибор, день, время начала и длительность. Конфликты проверяются на сервере.</p>
+  </div>
+  <a class="btn btn-light" href="{% url 'schedule' %}">← К расписанию</a>
+</div>
+<div class="form-layout booking-layout">
+  <section class="form-panel booking-form-panel">
+    <form method="post" id="booking-form" novalidate>{% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-error" role="alert">{% for err in form.non_field_errors %}{{ err }}{% endfor %}</div>{% endif %}
+      <div class="field">
+        <label for="{{ form.equipment.id_for_label }}">Оборудование</label>
+        {{ form.equipment }}
+        {% for err in form.equipment.errors %}<p class="field-error" role="alert">{{ err }}</p>{% endfor %}
+      </div>
+      <div class="booking-section">
+        <div class="booking-section-heading"><div><p class="eyebrow">01 / ДАТА</p><h2>Выберите день</h2></div>
+        <div class="week-controls picker-week-controls"><button type="button" id="booking-week-prev" aria-label="Предыдущая неделя">←</button><span id="booking-week-label"></span><button type="button" id="booking-week-next" aria-label="Следующая неделя">→</button></div></div>
+        <div class="day-choices" id="booking-day-choices" aria-label="Выбор дня бронирования"></div>
+        <p class="picker-caption">Нажатый в расписании день выделяется автоматически. Его можно изменить здесь вручную.</p>
+      </div>
+      <div class="booking-section">
+        <div class="booking-section-heading"><div><p class="eyebrow">02 / ВРЕМЯ</p><h2>Выберите начало и длительность</h2></div></div>
+        <div class="time-picker" id="booking-time-picker">
+          <div class="wheel-unit"><label for="wheel-hour">Час</label><div id="wheel-hour" class="wheel-list" data-kind="hour" aria-label="Выбор часа"></div></div>
+          <span class="wheel-separator" aria-hidden="true">:</span>
+          <div class="wheel-unit"><label for="wheel-minute">Минуты</label><div id="wheel-minute" class="wheel-list" data-kind="minute" aria-label="Выбор минут"></div></div>
+          <div class="wheel-unit duration-wheel"><label for="wheel-duration">Длительность</label><div id="wheel-duration" class="wheel-list" data-kind="duration" aria-label="Выбор длительности"></div></div>
+        </div>
+        <div class="booking-time-summary" id="booking-time-summary" role="status">Время бронирования</div>
+        <div class="time-picker-warning" id="time-picker-warning" hidden></div>
+      </div>
+      <div class="native-fallback" id="native-time-fallback">
+        <div class="field"><label for="{{ form.start.id_for_label }}">Начало бронирования</label>{{ form.start }}{% for err in form.start.errors %}<p class="field-error">{{ err }}</p>{% endfor %}</div>
+        <div class="field"><label for="{{ form.end.id_for_label }}">Окончание бронирования</label>{{ form.end }}{% for err in form.end.errors %}<p class="field-error">{{ err }}</p>{% endfor %}</div>
+      </div>
+      {% if form.start.errors or form.end.errors %}<div class="form-error" role="alert">{% for err in form.start.errors %}{{ err }} {% endfor %}{% for err in form.end.errors %}{{ err }} {% endfor %}</div>{% endif %}
+      <div class="field"><label for="{{ form.purpose.id_for_label }}">Для чего понадобится прибор?</label>{{ form.purpose }}{% for err in form.purpose.errors %}<p class="field-error" role="alert">{{ err }}</p>{% endfor %}</div>
+      <div class="form-actions"><button id="submit-booking" class="btn btn-dark" type="submit">{% if editing %}Сохранить изменения{% else %}Подтвердить бронь{% endif %}</button><a class="btn btn-light" href="{% url 'schedule' %}">Назад к календарю</a></div>
+    </form>
+  </section>
+  <aside class="help-panel picker-aside"><span class="help-icon">✦</span><h2>Продумано до минуты</h2><p>Выбор из расписания устанавливает точную дату и время. Длительность сразу определяет конец интервала.</p><p>Слоты соприкасаются без конфликта: после брони до 12:00 следующий пользователь может начать ровно в 12:00.</p><p>Клиентский интерфейс помогает выбрать время, но окончательное решение принимает Django на сервере.</p><a href="{% url 'schedule' %}">Посмотреть занятость →</a></aside>
+</div>
+{% endblock %}

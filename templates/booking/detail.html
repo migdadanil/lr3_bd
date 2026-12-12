@@ -1,0 +1,7 @@
+{% extends 'booking/base.html' %}
+{% block title %}Бронирование №{{ item.pk }}{% endblock %}
+{% block breadcrumb %}Мои брони / №{{ item.pk }}{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">ЗАПИСЬ #{{ item.pk }}</p><h1>{{ item.equipment.name }}<span class="underlined-dot">.</span></h1><p class="muted">Информация об этом бронировании доступна только владельцу.</p></div><a class="btn btn-light" href="{% url 'reservation_list' %}">← Мои брони</a></div>
+<div class="form-panel detail-panel"><dl><div><dt>Инвентарный номер</dt><dd>{{ item.equipment.inventory_number }}</dd></div><div><dt>Пользователь</dt><dd>@{{ item.user.username }}</dd></div><div><dt>Начало</dt><dd>{{ item.start|date:'d.m.Y H:i' }}</dd></div><div><dt>Окончание</dt><dd>{{ item.end|date:'d.m.Y H:i' }}</dd></div><div><dt>Цель использования</dt><dd>{{ item.purpose }}</dd></div><div><dt>Состояние</dt><dd>{% if item.confirmed %}Подтверждено{% else %}Отменено{% endif %}</dd></div></dl><div class="card-actions">{% if item.confirmed %}<a class="btn btn-dark" href="{% url 'reservation_edit' item.pk %}">Изменить</a><form method="post" action="{% url 'reservation_cancel' item.pk %}">{% csrf_token %}<button type="submit" class="btn btn-subtle" data-confirm="Отменить бронирование?">Отменить</button></form>{% endif %}<form method="post" action="{% url 'reservation_delete' item.pk %}">{% csrf_token %}<button class="btn btn-danger" type="submit" data-confirm="Безвозвратно удалить запись?">Удалить</button></form></div></div>
+{% endblock %}

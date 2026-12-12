@@ -1,0 +1,243 @@
+/* SLot v2 — consciously composed UI. All changes stay separate from Django logic.
+   Desktop proportions follow the approved winter MAI concept.
+   Main image: original MAI façade and memorial, THREE visible benches, trees and awards. */
+:root {
+  --bg:#f3f4fc;
+  --ink:#1d263d;
+  --ink-2:#29304b;
+  --muted:#727d95;
+  --line:#e3e6f2;
+  --violet:#8548fa;
+  --shadow:0 15px 32px rgba(30,42,89,.065);
+}
+body { font-size:16px; background:var(--bg); }
+.shell { grid-template-columns:224px minmax(0,1fr); }
+.sidebar { padding:28px 14px 22px; border-right:1px solid #e4e7f4;
+  background:linear-gradient(175deg,#fff 0%,#fbfbff 65%,#eef1ff 100%); }
+.logo { font-size:36px; gap:11px; letter-spacing:-1.9px; }
+.logo-icon { width:51px;height:51px;border-radius:15px;font-size:28px; }
+.logo-caption { font-size:11px;line-height:1.6;letter-spacing:.8px;margin:18px 0 34px 8px;max-width:184px; }
+.sidebar-menu { gap:8px; }
+.nav-link { font-size:15px; border-radius:14px;gap:17px;padding:14px 18px;min-height:53px; }
+.nav-link svg, .hero-account svg, .stat-icon svg, .stat-bottom svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; flex-shrink:0;}
+.nav-link svg { width:24px; height:24px; }
+.nav-link.is-active { background:#202a47;box-shadow:0 9px 22px rgba(27,34,67,.19); }
+.sidebar-bottom {padding:20px 7px 8px;}
+.snow-button { font-size:13px;padding:11px 15px; }
+.sidebar-note {font-size:12px;}
+.main-content {padding:0 18px 18px;}
+.topbar {height:78px;}
+.topbar-label {font-size:14px;}
+.profile-pill {font-size:14px;}
+/* The home page does NOT have the v1 breadcrumb toolbar; the content begins at the winter scene. */
+.home-page .main-content {padding:14px 18px 18px;}
+.home-page .hero-v2 {position:relative;margin:0; height:auto;min-height:0;aspect-ratio:2.01/1;
+  border-radius:22px;isolation:isolate;background:#122f63;box-shadow:0 11px 34px rgba(30,46,92,.10);}
+.hero-v2 .hero-image {background-image:url('../img/mai_winter.webp');background-size:cover;background-position:center 51%;z-index:-2;}
+.hero-v2:before {background:linear-gradient(180deg,rgba(4,26,74,.20),transparent 25%);z-index:-1;}
+.hero-v2 .hero-top {padding:24px 35px;align-items:flex-start;display:flex;gap:20px;justify-content:space-between;}
+.hero-v2 .hero-copy {flex:1;min-width:0;}
+.hero-v2 h1 {font-size:clamp(30px,2.35vw,45px);font-weight:800;letter-spacing:-1.35px;line-height:1.20;margin:0 0 9px;
+  color:#fff;text-shadow:0 2px 9px rgba(9,29,65,.17);}
+.hero-v2 p {font-size:clamp(14px,1.17vw,19px);color:#fff;line-height:1.4;margin:0;font-weight:500;
+  text-shadow:0 1px 5px rgba(8,27,65,.2);}
+.hero-v2 .underlined:after {height:7px;bottom:-3px;background:#c6a3ff;z-index:-1;left:3%;width:95%;}
+.hero-v2 .wave {font-size:.75em;vertical-align:middle;}
+.hero-account {display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.hero-bell,.hero-user {height:52px;border-radius:17px;background:rgba(255,255,255,.94);color:#232a45;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(22,30,67,.08);}
+.hero-bell {width:54px;position:relative;}
+.hero-bell:after {content:"";position:absolute;top:11px;right:12px;width:7px;height:7px;border-radius:50%;background:#fa4854;border:2px solid #fff;}
+.hero-user {padding:0 19px;gap:12px;font-size:15px;font-weight:800;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hero-user svg {height:22px;width:22px;}
+/* High-contrast, much larger statistic cards closely placed below the snow scene. */
+.home-cards {margin-top:18px;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;}
+.home-cards .stat-card {display:flex;align-items:flex-start;gap:18px;min-height:170px;padding:24px 23px 26px;
+  border-radius:22px;box-shadow:0 18px 34px rgba(38,45,84,.065);overflow:hidden;}
+.home-cards .stat-icon {height:57px;width:57px;border-radius:17px;background:#eef0fb;color:#27304f;flex-shrink:0;}
+.home-cards .stat-icon svg {height:29px;width:29px;}
+.home-cards .stat-body {padding-top:1px;min-width:0;flex:1;}
+.home-cards .stat-card h2 {font-size:clamp(18px,1.3vw,22px);font-weight:800;letter-spacing:-.5px;line-height:1.26;margin:0 0 7px;}
+.home-cards .stat-main {font-size:15px;font-weight:600;color:#64708d;line-height:1.45;margin:3px 0 8px;overflow-wrap:anywhere;}
+.home-cards .stat-main.number {font-size:29px;color:#222a41;font-weight:800;line-height:1.22;letter-spacing:-.7px;}
+.home-cards .stat-main small {font-size:13px;letter-spacing:0;font-weight:600;color:#818ca3;}
+.home-cards .stat-bottom {font-size:14px;color:#59677f;line-height:1.4;margin:5px 0 0;display:flex;align-items:center;gap:8px;}
+.home-cards .stat-bottom svg {width:20px;height:20px;}
+.home-cards .stat-bottom.availability {background:#def6e7;border-radius:40px;padding:7px 12px;color:#166d41;font-weight:700;display:inline-flex;margin-top:6px;}
+.home-cards .stat-bottom.availability .green-dot {height:10px;width:10px;margin:0;}
+.home-cards .round-arrow {width:40px;height:40px;background:#f2f4fc;color:#25304d;font-size:24px;flex-shrink:0;border-radius:50%;}
+.home-cards .accent-line {height:3px;left:20px;width:112px;background:linear-gradient(90deg,#7c44ee,#a875ff);}
+.home-shortcuts {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 4px 0;}
+.home-shortcuts>a:first-child {font-weight:800;color:#615293;text-decoration:underline;text-decoration-color:#ae91f2;text-underline-offset:5px;}
+.home-shortcuts .btn {font-size:14px;padding:12px 19px;}
+.home-page .app-footer {padding-top:19px;}
+/* General improvements throughout the functional pages, not only the landing page. */
+.page-intro h1,.page-intro h2 {font-size:clamp(30px,3.1vw,45px);}
+.page-intro .muted {font-size:15px;}
+.btn {font-size:14px;padding:13px 20px;}
+.equipment-card h2 {font-size:19px;}
+.equipment-card p,.reservation-purpose {font-size:14px;}
+.reservation-card h2 {font-size:23px;}
+.reservation-info,.calendar-footnote,.filters input,.filters select,.week-controls strong {font-size:14px;}
+.form-stack label,.field label {font-size:13px;}
+.form-control,.field input,.field select {font-size:15px;}
+.equipment-category,.inventory,.status-badge {font-size:12px;}
+.app-footer {font-size:12px;}
+/* Responsiveness: keep benches and memorial visible; never squeeze controls into tiny text. */
+@media(max-width:1350px) {
+  .shell {grid-template-columns:210px minmax(0,1fr);}
+  .sidebar {padding:24px 12px;}
+  .nav-link {font-size:14px;padding:13px 14px;gap:12px;}
+  .home-cards .stat-card {gap:12px;padding:19px 15px 24px;}
+  .home-cards .stat-icon {height:47px;width:47px;border-radius:13px;}
+  .home-cards .round-arrow {height:32px;width:32px;font-size:21px;}
+  .home-cards .stat-card h2 {font-size:17px;}
+  .home-cards .stat-bottom {font-size:12px;}
+}
+@media(max-width:1040px) {
+  .hero-v2 .hero-top {padding:22px;}
+  .hero-account .hero-bell {display:none;}
+  .hero-user {height:44px;padding:0 12px;font-size:12px;max-width:150px;}
+  .home-cards .stat-card {display:grid;grid-template-columns:45px 1fr;align-items:start;min-height:198px;}
+  .home-cards .stat-body {grid-column:1/-1;}
+  .home-cards .round-arrow {position:absolute;right:15px;top:22px;}
+}
+@media(max-width:840px) {
+  .shell {display:block;}
+  .sidebar {position:relative;height:auto;padding:13px 16px;}
+  .sidebar-menu {display:flex;flex-direction:row;overflow:auto;margin-top:13px;gap:6px;}
+  .nav-link {min-height:43px;padding:8px 12px;gap:7px;white-space:nowrap;font-size:12px;}
+  .nav-link svg {height:19px;width:19px;}
+  .sidebar .logo {font-size:29px;}
+  .logo-icon {height:41px;width:41px;}
+  .logo-caption,.sidebar-bottom {display:none;}
+  .home-page .main-content {padding:12px;}
+  .home-page .hero-v2 {aspect-ratio:1.76;}
+  .hero-v2 .hero-image {background-position:center;}
+  .hero-v2 h1 {font-size:clamp(23px,4.1vw,31px);}
+  .hero-v2 p {font-size:13px;}
+  .home-cards {gap:10px;}
+  .home-cards .stat-card {min-height:190px;}
+  .home-cards .stat-icon {height:42px;width:42px;}
+  .home-cards .stat-icon svg {height:23px;width:23px;}
+}
+@media(max-width:620px) {
+  .home-page .hero-v2 {min-height:370px;aspect-ratio:auto;}
+  .hero-v2 .hero-image {background-position:center bottom;}
+  .hero-v2 .hero-top {padding:17px;display:block;}
+  .hero-v2 h1 {font-size:26px;max-width:360px;}
+  .hero-account {display:none;}
+  .home-cards {grid-template-columns:1fr;gap:11px;margin-top:12px;}
+  .home-cards .stat-card {min-height:130px;display:flex;align-items:flex-start;padding:18px;}
+  .home-cards .stat-body {grid-column:auto;padding-top:2px;}
+  .home-cards .round-arrow {right:16px;top:17px;}
+  .home-cards .stat-card h2 {padding-right:28px;font-size:18px;}
+  .home-cards .stat-icon {height:43px;width:43px;}
+  .home-shortcuts {flex-wrap:wrap;}
+  .home-shortcuts .btn {width:100%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-cards .stat-card:hover {transform:none;}
+}
+
+
+/* v2.1: panorama reaches the FLOOR. The cards float ON the artwork (not below a cropped banner).
+   Keep this as a distinct layout layer: Django data and booking logic are unchanged. */
+.home-page {overflow-x:hidden;}
+.home-page .main-content {padding:0;display:block;overflow:hidden;}
+.home-page .home-stage {position:relative;isolation:isolate;height:100vh;height:100dvh;min-height:680px;
+  width:100%;overflow:hidden;background:linear-gradient(180deg,#0b2b60 0%,#cbd7fb 70%,#e9ecfa 100%);}
+.home-page .hero-v2 {inset:0;position:absolute;height:100%;width:100%;min-height:0;aspect-ratio:auto;
+  background:none;box-shadow:none;border-radius:0;overflow:visible;}
+.home-page .hero-v2 .hero-image {position:absolute;top:0;left:0;right:0;height:80%;bottom:auto;
+  background-image:url('../img/mai_winter.webp');background-size:100% 100%;background-repeat:no-repeat;
+  background-position:center top;z-index:-2;}
+.home-page .hero-v2 .hero-image::after {content:'';position:absolute;bottom:-1px;left:0;right:0;
+  height:8%;background:linear-gradient(180deg,rgba(226,231,251,0),#e4eafb);pointer-events:none;}
+.home-page .hero-v2::before {position:absolute;content:'';z-index:-1;inset:0 0 auto;height:23%;
+  background:linear-gradient(180deg,rgba(9,38,87,.97) 0%,rgba(9,38,87,.91) 40%,rgba(9,38,87,.43) 75%,rgba(9,38,87,0) 100%);}
+.home-page .hero-v2 .hero-top {padding:27px 34px;position:relative;z-index:4;}
+.home-page .hero-v2 h1 {font-size:clamp(31px,2.7vw,49px);line-height:1.16;font-weight:800;
+  letter-spacing:-1.6px;white-space:normal;margin:0 0 7px;}
+.home-page .hero-v2 p {font-size:clamp(15px,1.18vw,20px);}
+.home-page .hero-v2 .underlined::after {height:7px;background:#c8a7ff;opacity:.96;}
+.home-page .hero-actions {display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:19px;}
+.home-page .hero-action-primary {font-size:15px;font-weight:800;color:#18223d;background:#fff;padding:11px 18px;
+  border-radius:13px;box-shadow:0 8px 24px rgba(4,24,67,.15);transition:transform .18s,background .18s;}
+.home-page .hero-action-primary:hover {transform:translateY(-2px);background:#f6f4ff;}
+.home-page .hero-action-secondary {font-size:15px;font-weight:800;color:#f6f7ff;text-decoration:underline;
+  text-decoration-color:#d6c7ff;text-underline-offset:5px;}
+.home-page .hero-user {max-width:265px;cursor:pointer;list-style:none;}
+.home-page .hero-user::-webkit-details-marker {display:none;}
+.home-page .hero-user span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.home-page .hero-user .hero-chevron {width:14px;height:14px;}
+.home-page .hero-profile {position:relative;}
+.home-page .hero-profile-menu {position:absolute;top:63px;right:0;z-index:8;background:#fff;border-radius:13px;
+  padding:13px 14px;min-width:210px;box-shadow:0 13px 36px rgba(15,28,70,.22);color:#4c5470;font-size:12px;}
+.home-page .hero-profile-menu button {background:#f1f0fa;border:0;border-radius:8px;color:#232a42;
+  padding:10px 12px;width:100%;font-weight:800;text-align:left;margin-top:9px;}
+.home-page .hero-profile-menu button:hover {background:#e7e2fc;}
+.home-page .home-cards {position:absolute;left:27px;right:27px;bottom:32px;z-index:3;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;}
+.home-page .home-cards .stat-card {min-height:170px;padding:22px 19px 26px;display:flex;gap:15px;
+  align-items:flex-start;background:rgba(255,255,255,.94);backdrop-filter:blur(7px);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 38px rgba(41,44,83,.10);
+  border-radius:22px;}
+.home-page .home-cards .stat-card h2 {font-size:clamp(16px,1.33vw,23px);white-space:normal;}
+.home-page .home-cards .stat-main {font-size:clamp(13px,1.03vw,16px);}
+.home-page .home-cards .stat-main.number {font-size:clamp(23px,1.65vw,31px);}
+.home-page .home-cards .stat-bottom {font-size:clamp(12px,.91vw,15px);}
+.home-page .home-cards .stat-icon {width:55px;height:55px;border-radius:17px;}
+.home-page .home-cards .round-arrow {width:37px;height:37px;}
+.home-page .app-footer {display:none;}
+/* Important: max-width 840px turns the desktop sidebar into a horizontal menu. */
+@media (max-width:1250px) {
+ .home-page .hero-v2 .hero-top {padding:22px 22px;}
+ .home-page .home-cards {left:16px;right:16px;gap:11px;bottom:18px;}
+ .home-page .home-cards .stat-card {padding:17px 12px 23px;gap:9px;}
+ .home-page .home-cards .stat-icon {width:40px;height:40px;border-radius:12px;}
+ .home-page .home-cards .stat-icon svg {width:23px;height:23px;}
+ .home-page .home-cards .round-arrow {width:29px;height:29px;}
+}
+@media (max-width:970px) {
+ .home-page .hero-account .hero-bell {display:none;}
+ .home-page .hero-account .hero-user {max-width:140px;}
+ .home-page .home-cards .stat-card {display:grid;grid-template-columns:40px 1fr;min-height:190px;}
+ .home-page .home-cards .stat-body {grid-column:1/-1;}
+ .home-page .home-cards .round-arrow {top:14px;right:12px;position:absolute;}
+}
+@media (max-width:840px) {
+ .home-page .main-content {padding:0;}
+ .home-page .home-stage {min-height:770px;height:calc(100dvh - 105px);}
+ .home-page .hero-v2 .hero-image {height:65%;background-size:auto 100%;}
+ .home-page .hero-v2 .hero-top {padding:22px;}
+ .home-page .hero-v2 h1 {font-size:clamp(25px,4vw,34px);}
+ .home-page .home-cards {grid-template-columns:1fr;gap:9px;bottom:12px;}
+ .home-page .home-cards .stat-card {display:flex;min-height:105px;align-items:center;padding:13px 16px;}
+ .home-page .home-cards .stat-body {grid-column:auto;}
+ .home-page .home-cards .stat-card h2 {font-size:16px;}
+ .home-page .home-cards .stat-icon {width:42px;height:42px;}
+ .home-page .home-cards .round-arrow {right:13px;top:28px;}
+ .home-page .home-cards .stat-bottom {font-size:12px;}
+ .home-page .home-cards .stat-main.number {font-size:22px;}
+}
+@media (max-width:620px) {
+ .home-page .home-stage {min-height:790px;height:calc(100dvh - 105px);}
+ .home-page .hero-v2 .hero-image {height:66%;background-size:auto 100%;background-position:center top;}
+ .home-page .hero-v2 .hero-top {display:block;padding:19px 16px;}
+ .home-page .hero-v2 h1 {font-size:26px;max-width:100%;letter-spacing:-.9px;}
+ .home-page .hero-v2 p {font-size:12px;max-width:290px;}
+ .home-page .hero-actions {margin-top:12px;gap:10px;}
+ .home-page .hero-action-primary,.home-page .hero-action-secondary {font-size:12px;}
+ .home-page .hero-action-primary {padding:8px 12px;}
+ .home-page .home-cards {left:12px;right:12px;}
+}
+
+/* The illustration's original top sky contains faint placeholder lettering.
+   A sky-coloured header veil gives the REAL HTML title clean contrast. */
+.home-page .hero-v2 .hero-top::before {content:'';position:absolute;left:0;top:0;width:min(78%,960px);
+ height:163px;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,rgba(10,38,84,.98) 0%,rgba(10,38,84,.92) 70%,rgba(10,38,84,0) 100%);
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 69%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 69%,transparent 100%);}
+@media(max-width:620px){.home-page .hero-v2 .hero-top::before {width:100%;height:170px;}}

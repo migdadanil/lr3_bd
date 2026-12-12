@@ -1,0 +1,21 @@
+{% extends 'booking/base.html' %}
+{% block title %}Оборудование{% endblock %}
+{% block breadcrumb %}Оборудование{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">ПРИБОРЫ И РЕСУРСЫ</p><h1>Оборудование<span class="underlined-dot">.</span></h1><p class="muted">Реальный каталог из базы данных: инвентарные номера, описание, доступность.</p></div><a class="btn btn-dark" href="{% url 'schedule' %}">Расписание ↗</a></div>
+<form method="get" class="filters">
+  <input aria-label="Поиск по названию или инвентарному номеру" name="q" value="{{ q }}" placeholder="Поиск оборудования или инвентарного номера">
+  <select name="category" aria-label="Категория"><option value="">Все категории</option>{% for val, label in categories %}<option value="{{ val }}" {% if category_selected == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <button class="btn btn-dark" type="submit">Найти</button><a class="btn btn-light" href="{% url 'equipment_list' %}">Сбросить</a>
+</form>
+<div class="equipment-grid">
+{% for item in items %}
+  <article class="equipment-card">
+    <div class="equipment-head"><div class="equipment-glyph">{% if item.category == 'media' %}▣{% elif item.category == 'measurement' %}⌁{% elif item.category == 'computing' %}⌘{% else %}◇{% endif %}</div><span class="status-badge {% if item.is_active %}status-ok{% else %}status-off{% endif %}">{% if item.is_active %}Активно{% else %}Недоступно{% endif %}</span></div>
+    <div class="equipment-category">{{ item.get_category_display }}</div><h2>{{ item.name }}</h2><p>{{ item.description|default:'Описание не добавлено' }}</p>
+    <div class="inventory">№ {{ item.inventory_number }}<span>{{ item.location|default:'Место не указано' }}</span></div>
+    {% if item.is_active %}<a class="btn btn-dark btn-full" href="{% url 'schedule' %}?equipment={{ item.pk }}">Посмотреть слоты ↗</a>{% else %}<span class="btn btn-disabled btn-full">Сейчас недоступно</span>{% endif %}
+  </article>
+{% empty %}<div class="empty-card">Ничего не найдено. Попробуйте изменить параметры поиска.</div>{% endfor %}
+</div>
+{% endblock %}

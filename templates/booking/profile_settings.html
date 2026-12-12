@@ -1,0 +1,10 @@
+{% extends 'booking/base.html' %}
+{% block title %}Настройки профиля{% endblock %}
+{% block breadcrumb %}Мой профиль / Настройки{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">МОЙ ПРОФИЛЬ</p><h1>Как с вами <span class="word-underline">связаться</span><span class="underlined-dot">.</span></h1><p class="muted">Контакт будет виден другим авторизованным пользователям только с вашего разрешения.</p></div></div>
+<div class="form-panel profile-settings-panel"><form method="post">{% csrf_token %}
+<div class="field"><label for="{{ form.contact.id_for_label }}">Контакт (необязательно)</label>{{ form.contact }}{% for err in form.contact.errors %}<p class="field-error">{{ err }}</p>{% endfor %}</div>
+<label class="privacy-option">{{ form.share_contact }} <span><strong>Разрешить показывать контакт в моём профиле</strong><small>Не публикуйте личный номер телефона, если не хотите его раскрывать. Контакт видят авторизованные пользователи SLot.</small></span></label>
+<div class="form-actions"><button class="btn btn-dark" type="submit">Сохранить</button><a class="btn btn-light" href="{% url 'public_profile' request.user.pk %}">Отмена</a></div></form></div>
+{% endblock %}

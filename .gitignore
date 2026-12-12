@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+.env
+.DS_Store
+staticfiles/
+
+# virtual environments
+.venv/
+.venv_backup/
+
+# python cache
+__pycache__/
+*.pyc
+
+# local databases
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+
+# backups
+*.bak
+*.bak.*
+_backup*/
+booking_backup_lr2/
+
+# local settings
+.env
+.env.*
+!.env.example
+.DS_Store
+.demo_initialized

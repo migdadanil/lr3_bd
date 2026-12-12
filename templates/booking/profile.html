@@ -1,0 +1,22 @@
+{% extends 'booking/base.html' %}
+{% block title %}Профиль @{{ account.username }}{% endblock %}
+{% block breadcrumb %}Профиль пользователя{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">УЧАСТНИК SLot</p><h1>Профиль <span class="word-underline">@{{ account.username }}</span><span class="underlined-dot">.</span></h1><p class="muted">Краткая информация о владельце записи и способ связи.</p></div>{% if is_self %}<a class="btn btn-dark" href="{% url 'profile_settings' %}">Настроить контакт</a>{% else %}<a class="btn btn-light" href="{% url 'schedule' %}">← Расписание</a>{% endif %}</div>
+<div class="profile-layout">
+  <section class="form-panel profile-card">
+    <div class="profile-avatar">{{ account.username|slice:':1'|upper }}</div>
+    <div><h2>@{{ account.username }}</h2><p class="muted">{{ account.get_full_name|default:'Пользователь SLot' }}</p></div>
+    <div class="profile-contact"><strong>Контакт для связи</strong>
+      {% if visible_contact %}<p class="public-contact">{{ profile.contact }}</p><p class="field-help">Контакт предоставлен пользователем добровольно.</p>
+      {% else %}<p class="muted">Контакт не опубликован. При необходимости обратитесь к сотруднику лаборатории.</p>{% endif %}
+    </div>
+    {% if is_self %}<a class="btn btn-light" href="{% url 'profile_settings' %}">Изменить настройки видимости →</a>{% endif %}
+  </section>
+  <section class="form-panel"><h2>Предстоящие записи</h2><p class="muted">Показаны только приборы и интервалы, без личных заметок.</p>
+  <div class="public-reservation-list">{% for item in active_items %}<article><strong>{{ item.equipment.name }}</strong><span>{{ item.start|date:'d.m.Y H:i' }} — {{ item.end|date:'d.m.Y H:i' }}</span></article>{% empty %}<p class="muted">Ближайших записей нет.</p>{% endfor %}</div>
+  {% if overdue_items %}<h3>Ожидают отметки о возврате</h3><p class="muted">Статус основан на факте выдачи, а не только на времени в календаре.</p>
+  <div class="public-reservation-list">{% for item in overdue_items %}<article><strong>{{ item.equipment.name }}</strong><span>Плановое окончание: {{ item.end|date:'d.m.Y H:i' }}</span><span class="status-badge status-overdue">Возврат не отмечен</span></article>{% endfor %}</div>{% endif %}
+  </section>
+</div>
+{% endblock %}

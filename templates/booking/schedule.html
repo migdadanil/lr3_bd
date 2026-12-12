@@ -1,0 +1,36 @@
+{% extends 'booking/base.html' %}
+{% block title %}Расписание{% endblock %}
+{% block breadcrumb %}Расписание{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">НЕДЕЛЬНАЯ СЕТКА</p><h1>Выберите свой <span class="word-underline">слот</span><span class="underlined-dot">.</span></h1><p class="muted">Нажмите на свободный интервал — точная дата и время автоматически перенесутся в форму. У занятых интервалов показан владелец.</p></div><a class="btn btn-dark" href="{% url 'reservation_create' %}">＋ Новая бронь</a></div>
+<div class="calendar-card">
+  <form class="calendar-toolbar" method="get"><input type="hidden" name="week" value="{{ monday_iso }}">
+    <div class="form-stack"><label for="equipment-select">Оборудование</label><select id="equipment-select" name="equipment" onchange="this.form.submit()"><option value="all" {% if selected == "all" %}selected{% endif %}>Все приборы</option>{% for e in equipment %}<option value="{{ e.pk }}" {% if selected == e.pk|stringformat:'s' %}selected{% endif %}>{{ e.name }}</option>{% endfor %}</select></div>
+    <div class="week-controls"><a aria-label="Предыдущая неделя" href="{{ previous_week }}">←</a><strong>{{ week_label }}</strong><a aria-label="Следующая неделя" href="{{ next_week }}">→</a></div>
+  </form>
+  <div class="calendar-scroll">
+   <div class="calendar-board" data-create-url="{% url 'reservation_create' %}" data-equipment="{% if selected != 'all' %}{{ selected }}{% endif %}">
+    <div class="hours-column"><div class="calendar-day-head">Время</div><div class="hour-labels">{% for hour in hours %}<div>{{ hour }}:00</div>{% endfor %}</div></div>
+    {% for day in days %}
+    <div class="day-column">
+      <div class="calendar-day-head {% if day.today %}today{% endif %}"><strong>{{ day.date|date:'D' }}</strong><span>{{ day.date|date:'d.m' }}</span></div>
+      <div class="day-track" data-date="{{ day.iso }}" title="Нажмите на свободное время">
+        {% for e in day.events %}
+        <div class="calendar-event {% if e.mine %}event-own{% else %}event-busy{% endif %} {% if e.compact %}compact{% endif %}" style="top: {{ e.top|stringformat:'s' }}px; height: {{ e.height|stringformat:'s' }}px; left: calc({{ e.left|stringformat:'s' }}% + 3px); width: calc({{ e.width|stringformat:'s' }}% - 6px); right: auto" title="{{ e.item.equipment.name }} · {{ e.item.user.username }} · {{ e.short_start }}–{{ e.short_end }}">
+          <span class="event-time">{{ e.short_start }}–{{ e.short_end }}</span>{% if selected == "all" %}<span class="event-equipment" title="{{ e.item.equipment.name }}">{{ e.item.equipment.name }}</span>{% endif %}
+          <a class="event-user event-user-link" href="{% url 'public_profile' e.item.user.pk %}" title="Профиль @{{ e.item.user.username }}">Взял: @{{ e.item.user.username }}</a>
+          {% if e.mine %}<a href="{% url 'reservation_detail' e.item.pk %}" class="event-link" aria-label="Открыть мою бронь">↗</a>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+   </div>
+  </div>
+  <p class="calendar-scope-note">{% if selected == "all" %}В сетке показаны брони всех приборов. При одновременных записях блоки располагаются рядом.{% else %}В сетке показан один выбранный прибор. Все остальные бронирования этой недели смотри ниже.{% endif %} Брони за пределами 08:00–20:00 также есть в списке ниже.</p>
+  <div class="legend"><span><i class="legend-box own"></i> Моя бронь</span><span><i class="legend-box busy"></i> Чужая бронь</span><span><i class="legend-box free"></i> Свободное время</span></div>
+</div>
+<section class="public-bookings"><div class="public-bookings-heading"><h2>Все бронирования за неделю</h2><p>Всего: {{ week_count }} · Мои: {{ my_week_count }}. Показываем свои и чужие подтверждённые брони всех приборов, включая время вне сетки.</p></div>
+<div class="public-bookings-list">{% for item in public_bookings %}<article class="public-booking {% if item.user_id == request.user.pk %}public-booking-mine{% endif %}"><span class="public-booking-date">{{ item.start|date:'d.m' }} · {{ item.start|date:'H:i' }}–{{ item.end|date:'H:i' }}</span><strong>{{ item.equipment.name }}</strong>{% if item.user_id == request.user.pk %}<a href="{% url 'reservation_detail' item.pk %}">Моя бронь · открыть ↗</a>{% else %}<a href="{% url 'public_profile' item.user.pk %}">Взял: @{{ item.user.username }} ↗</a>{% endif %}{% if item.is_overdue %}<span class="status-badge status-overdue">Возврат задерживается</span>{% endif %}</article>{% empty %}<p class="muted">За эту неделю подтверждённых бронирований нет. Проверь дату и раздел «Мои брони».</p>{% endfor %}</div></section>
+<div class="calendar-footnote">Временная шкала: 08:00–20:00 по Москве. Система хранит точное начало и окончание; свободное место на экране не отменяет серверную проверку пересечений.</div>
+{% endblock %}
